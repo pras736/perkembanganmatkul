@@ -1,3 +1,6 @@
+# perkembanganmatkul
+proggres tugas harian
+
 PASTIKAN PULL MAIN SEBELUM PUSH KE BRANCH KALIAN!! AGAR UP TO DATE MAINNYA
 _Rules of Thumb_
 
