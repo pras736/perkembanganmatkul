@@ -11,7 +11,11 @@ class MatakuliahController extends Controller
      */
     public function index()
     {
+<<<<<<< HEAD
         //
+=======
+    return "Data matakuliah BPF 2 TIC";
+>>>>>>> d52c8a6 (commit modul tempaltes)
     }
 
     /**
@@ -33,11 +37,24 @@ class MatakuliahController extends Controller
     /**
      * Display the specified resource.
      */
+<<<<<<< HEAD
     public function show(string $id)
     {
         //
     }
 
+=======
+    public function show(string $param1 = null)
+    {
+        if ($param1 === null) {
+            return "Masukkan kode matakuliah!";
+        } else {
+            return "Anda mengakses matakuliah " . strtoupper($param1);
+        }
+    }
+
+
+>>>>>>> d52c8a6 (commit modul tempaltes)
     /**
      * Show the form for editing the specified resource.
      */

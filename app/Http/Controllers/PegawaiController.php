@@ -1,4 +1,5 @@
 <?php
+<<<<<<< HEAD
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -82,5 +83,18 @@ class PegawaiController extends Controller
     public function destroy(string $id)
     {
         //
+=======
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Carbon\Carbon;
+
+class PegawaiController extends Controller
+{
+    public function index()
+    {
+
+>>>>>>> d52c8a6 (commit modul tempaltes)
     }
 }

@@ -27,7 +27,11 @@ class MahasiswaController extends Controller
      */
     public function store(Request $request)
     {
+<<<<<<< HEAD
         //
+=======
+
+>>>>>>> d52c8a6 (commit modul tempaltes)
     }
 
     /**
@@ -35,9 +39,15 @@ class MahasiswaController extends Controller
      */
     public function show(string $param1)
     {
+<<<<<<< HEAD
           if($param1 == 'detail'){
             return view('halaman-mahasiswa-detail');
         }else if($param1 == 'profil'){
+=======
+        if($param1=='detail'){
+            return view('halaman-mahasiswa-detail');
+        }else if($param1 =='profil'){
+>>>>>>> d52c8a6 (commit modul tempaltes)
             return view('halaman-mahasiswa-profil');
         }
     }

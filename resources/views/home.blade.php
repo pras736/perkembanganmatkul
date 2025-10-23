@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
+<<<<<<< HEAD
 
+=======
+>>>>>>> d52c8a6 (commit modul tempaltes)
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +15,7 @@
         body {
             font-family: 'Arial', sans-serif;
         }
+<<<<<<< HEAD
 
         .navbar-brand {
             font-weight: bold;
@@ -23,27 +27,49 @@
 
         .hero-section {
             background-color: #3187e9;
+=======
+        .navbar-brand {
+            font-weight: bold;
+        }
+        .navbar {
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .hero-section {
+            background-color: #3E97FF;
+>>>>>>> d52c8a6 (commit modul tempaltes)
             color: white;
             padding: 50px 0;
             text-align: center;
         }
+<<<<<<< HEAD
 
         .hero-section h1 {
             font-size: 3rem;
         }
 
+=======
+        .hero-section h1 {
+            font-size: 3rem;
+        }
+>>>>>>> d52c8a6 (commit modul tempaltes)
         .card {
             margin-top: 30px;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
+<<<<<<< HEAD
 
+=======
+>>>>>>> d52c8a6 (commit modul tempaltes)
         .footer {
             margin-top: 50px;
             padding: 20px 0;
             background-color: #f8f9fa;
             text-align: center;
         }
+<<<<<<< HEAD
 
+=======
+>>>>>>> d52c8a6 (commit modul tempaltes)
         .footer p {
             margin: 0;
             font-size: 0.9rem;
@@ -51,6 +77,7 @@
         }
     </style>
 </head>
+<<<<<<< HEAD
 
 <body>
 
@@ -60,6 +87,14 @@
             <a class="navbar-brand" href="#">My Laravel App</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
                 aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+=======
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">My App</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+>>>>>>> d52c8a6 (commit modul tempaltes)
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
@@ -81,6 +116,7 @@
         </div>
     </nav>
 
+<<<<<<< HEAD
     <form action="/home/signup" method="POST">
         <div class="mb-3">
             <label for="name" class="form-label">Name</label>
@@ -201,11 +237,32 @@
                         <p class="text-muted small mt-3 mb-0">
                             Gunakan <code>.card</code> untuk konten yang butuh border & sedikit efek shadow.
                         </p>
+=======
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1>Welcome to My App</h1>
+            <p class="lead">A simple and elegant app using Bootstrap 5 and Laravel Blade</p>
+            <a href="#content" class="btn btn-light btn-lg mt-3">Learn More</a>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section id="content" class="container mt-5">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">About Our Application</h5>
+                        <p class="card-text">Our application provides a clean and intuitive interface, allowing users to navigate easily and perform tasks efficiently. Built with Laravel and Bootstrap, it offers flexibility and responsiveness.</p>
+                        <a href="#" class="btn btn-primary">Explore More</a>
+>>>>>>> d52c8a6 (commit modul tempaltes)
                     </div>
                 </div>
             </div>
 
             <div class="col-md-6">
+<<<<<<< HEAD
                 {{-- Alerts --}}
                 <div class="card ">
                     <div class="card-body">
@@ -270,6 +327,39 @@
                         <p class="text-muted small mb-0">Tambahkan <code>.table-striped</code> atau
                             <code>.table-bordered</code> sesuai kebutuhan.
                         </p>
+=======
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Sign Up Form</h5>
+
+                        @if ($errors->any())
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <h5 class="card-title">Sign Up Form</h5>
+                        <form action="{{ route('home.signup') }}" method="POST">
+                            @csrf
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required value="{{old('name')}}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email address</label>
+                                <input type="email" class="form-control" id="email" name="email" required value="{{old('email')}}">
+                            </div>
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </form>
+>>>>>>> d52c8a6 (commit modul tempaltes)
                     </div>
                 </div>
             </div>
@@ -279,12 +369,19 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
+<<<<<<< HEAD
             <p>&copy; {{ date('Y') }} My Laravel App. All Rights Reserved.</p>
+=======
+            <p>&copy; 2024 My Laravel App. All Rights Reserved.</p>
+>>>>>>> d52c8a6 (commit modul tempaltes)
         </div>
     </footer>
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+<<<<<<< HEAD
 
+=======
+>>>>>>> d52c8a6 (commit modul tempaltes)
 </html>
