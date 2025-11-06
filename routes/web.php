@@ -87,4 +87,6 @@ route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard
 Route::get('/admin/dashboard', function () {
     return view('admin.dashboard');
 })->name('admin.dashboard');
-
+Route::get('pelanggan/edit/{param1}', [PelangganController :: class, 'edit'])->name('pelanggan.edit');
+Route::post('pelanggan/update', [PelangganController :: class, 'update'])->name('pelanggan.update');
+Route::get('pelanggan/destroy/{param1}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');

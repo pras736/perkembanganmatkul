@@ -29,7 +29,26 @@ class PelangganController extends Controller
      */
     public function store(Request $request)
     {
-        dd($request->all());
+        $request->validate([
+            'first_name' => ['required'],
+            'last_name'  => ['required'],
+            'birthday'   => ['required', 'date'],
+            'gender'     => ['required', 'in:Male,Female'],
+            'email'      => ['required', 'email'],
+            'phone'      => ['required', 'numeric'],
+        ]);
+        $birthday = date('Y-m-d', strtotime($request->birthday));
+
+        $data['first_name'] = $request->first_name;
+        $data['last_name'] = $request->last_name;
+        $data['birthday'] = $birthday;
+        $data['gender'] = $request->gender;
+        $data['email'] = $request->email;
+        $data['phone'] = $request->phone;
+
+        Pelanggan::create($data);
+
+        return redirect()->route('pelanggan.list')->with('success','Penambahan Data Berhasil!');
     }
 
     /**
@@ -45,15 +64,39 @@ class PelangganController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $pageData['dataPelanggan'] = Pelanggan::findOrFail($id);
+        return view('admin.pelanggan.edit', $pageData);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request)
     {
-        //
+        $request->validate([
+        'pelanggan_id' => ['required'],
+        'first_name' => ['required'],
+        'last_name' => ['required'],
+        'birthday' => ['required', 'date'],
+        'gender' => ['required', 'in:Male,Female'],
+        'email' => ['required', 'email'],
+        'phone' => ['required', 'numeric'],
+        ]);
+
+        $pelanggan_id = $request->pelanggan_id;
+        $pelanggan = Pelanggan::findOrFail($pelanggan_id);
+
+        $pelanggan->first_name = $request->first_name;
+        $pelanggan->last_name = $request->last_name;
+        $pelanggan->birthday = $request->birthday;
+        $pelanggan->gender = $request->gender;
+        $pelanggan->email = $request->email;
+        $pelanggan->phone = $request->phone;
+
+        $pelanggan->save();
+
+        return redirect()->route('pelanggan.list')->with('success', 'Perubahan Data Berhasil!');
+
     }
 
     /**
@@ -61,6 +104,10 @@ class PelangganController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $pelanggan = Pelanggan::findOrFail($id);
+
+        $pelanggan->delete();
+
+        return redirect()->route('pelanggan.list')->with('success', 'Penghapusan Data Berhasil!');
     }
 }
